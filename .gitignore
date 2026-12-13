@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.jsonl
+.idea/
+.vscode/
+!samples/*.jsonl

@@ -1,0 +1,24 @@
+# Ship deauthdetect output into Elasticsearch.
+# Run the sensor with:  --alerts /var/log/deauthdetect/alerts.jsonl --events /var/log/deauthdetect/events.jsonl
+filebeat.inputs:
+  - type: filestream
+    id: deauthdetect
+    paths:
+      - /var/log/deauthdetect/*.jsonl
+    parsers:
+      - ndjson:
+          target: ""          # documents are already ECS-shaped: put fields at the root
+          overwrite_keys: true
+          add_error_key: true
+    fields_under_root: true
+    fields:
+      data_stream.dataset: deauthdetect
+
+output.elasticsearch:
+  hosts: ["https://elastic.lab.local:9200"]
+  index: "logs-deauthdetect-%{+yyyy.MM.dd}"
+  username: "${ES_USER}"
+  password: "${ES_PASS}"
+
+setup.template.name: "logs-deauthdetect"
+setup.template.pattern: "logs-deauthdetect-*"

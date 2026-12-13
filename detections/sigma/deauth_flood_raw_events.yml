@@ -1,0 +1,43 @@
+title: Wi-Fi Deauthentication Frame
+id: 9b2d1e74-3c5f-4a08-b6e1-7d4a8f2c0e15
+name: wifi_deauth_frame
+status: experimental
+description: A single deauthentication or disassociation frame from deauthdetect's raw event feed (--events).
+author: skausky
+date: 2026-12-13
+logsource:
+  product: deauthdetect
+  category: wids
+detection:
+  selection:
+    event.kind: event
+    event.action:
+      - deauth
+      - disassoc
+  condition: selection
+level: informational
+---
+title: Wi-Fi Deauthentication Flood (SIEM-side correlation)
+id: 1e7a3c90-5f2b-4d6e-8a14-c3b9d0f6e2a7
+status: experimental
+description: |
+  Recomputes the flood rule in the SIEM from raw frames, independent of the
+  sensor's own thresholds. 15 or more deauth/disassoc frames for one BSSID in
+  10 seconds is far above normal AP behaviour (a few per hour).
+author: skausky
+date: 2026-12-13
+tags:
+  - attack.impact
+  - attack.t1498
+correlation:
+  type: event_count
+  rules:
+    - wifi_deauth_frame
+  group-by:
+    - wifi.bssid
+  timespan: 10s
+  condition:
+    gte: 15
+falsepositives:
+  - AP reboots or controller-initiated client steering (usually a handful of frames, reason 3 or 5)
+level: medium

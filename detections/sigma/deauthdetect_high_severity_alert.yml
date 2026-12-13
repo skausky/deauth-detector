@@ -1,0 +1,35 @@
+title: Wi-Fi Deauthentication Attack With Spoofing Evidence
+id: 4f0c6a52-8d1e-4b7a-9a43-2e6f3c1d7b90
+status: experimental
+description: |
+  deauthdetect raised a high-severity alert: a deauth flood containing forged
+  frames, or a deauth sent without 802.11w protection on a network that
+  requires it. The real AP could not have sent these frames.
+references:
+  - https://attack.mitre.org/techniques/T1498/
+author: skausky
+date: 2026-12-13
+tags:
+  - attack.impact
+  - attack.t1498
+logsource:
+  product: deauthdetect
+  category: wids
+detection:
+  selection:
+    event.kind: alert
+    log.level: high
+    rule.name:
+      - DEAUTH_FLOOD
+      - SPOOFED_DEAUTH
+  condition: selection
+fields:
+  - wifi.bssid
+  - wifi.ssid
+  - wifi.dst
+  - wifi.indicators
+  - wifi.top_targets
+falsepositives:
+  - Authorized wireless penetration tests
+  - Misconfigured AP that advertises 802.11w required but sends unprotected deauths (check firmware)
+level: high
