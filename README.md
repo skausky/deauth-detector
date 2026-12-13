@@ -117,6 +117,8 @@ Regenerate the lab captures with `python -m deauthdetect.lab samples/`.
 
 ## SIEM integration
 
+> **Planned, not yet connected.** The output format, rules and Filebeat config below are written and ready, but I haven't shipped these alerts into my [Elastic SOC lab](https://github.com/skausky/cybersecurity-portfolio/tree/main/projects/17-elastic-soc-lab) yet. That comes after live testing.
+
 - [`detections/sigma/`](detections/sigma/): a Sigma rule for high-severity sensor alerts, and a Sigma **correlation** rule that recomputes the flood in the SIEM from raw `--events`, independent of the sensor's thresholds.
 - [`detections/queries.md`](detections/queries.md): Splunk SPL, Elastic KQL and ES|QL hunting queries, plus a triage checklist for an analyst handling one of these alerts.
 - [`detections/filebeat.yml`](detections/filebeat.yml): ships both files into Elasticsearch. Documents are already ECS-shaped, so no ingest pipeline is needed.
@@ -180,7 +182,7 @@ tests/            unittest suite
 
 ## Status
 
-Validated against synthetic lab captures that reproduce aireplay-ng's frame pattern. Next: live testing against CamJam on my own network, with alerts shipped into my [Elastic SOC lab](https://github.com/skausky/cybersecurity-portfolio/tree/main/projects/17-elastic-soc-lab).
+Validated against synthetic lab captures that reproduce aireplay-ng's frame pattern. Next: live testing against CamJam on my own network. Later: shipping the alerts into my [Elastic SOC lab](https://github.com/skausky/cybersecurity-portfolio/tree/main/projects/17-elastic-soc-lab) (planned, not started).
 
 ## License
 
